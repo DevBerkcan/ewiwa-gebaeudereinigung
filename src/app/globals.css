@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   EWIWA — Base & Typografie-Skala (Handoff §Typografie)
+   ============================================================ */
+@layer base {
+  :root {
+    --container-pad: 32px;
+  }
+
+  * {
+    @apply border-g-200;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-body text-ink antialiased;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: #14b8a6;
+    color: #04201c;
+  }
+
+  /* Lenis smooth-scroll: native scroll-behavior deaktivieren */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+/* ============================================================
+   Reusable Type-Utilities
+   ============================================================ */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-container px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[12px] font-semibold uppercase leading-[1.5] tracking-eyebrow text-accent-700;
+  }
+  .eyebrow-dark {
+    @apply font-mono text-[12px] font-semibold uppercase leading-[1.5] tracking-eyebrow text-accent-300;
+  }
+
+  .h1 {
+    @apply font-head font-bold leading-[1.04] tracking-tightest text-ink;
+    font-size: clamp(38px, 6vw, 56px);
+  }
+  .h2 {
+    @apply font-head font-semibold leading-[1.1] tracking-tighter2 text-ink;
+    font-size: clamp(30px, 4.6vw, 40px);
+  }
+  .h2-light {
+    @apply font-head font-semibold leading-[1.1] tracking-tighter2 text-white;
+    font-size: clamp(30px, 4.6vw, 40px);
+  }
+  .h3 {
+    @apply font-head text-[20px] font-semibold leading-[1.2] tracking-[-0.015em] text-ink;
+  }
+  .h4 {
+    @apply font-head text-[19px] font-semibold leading-[1.3] tracking-tighter2;
+  }
+  .lead {
+    @apply text-[18px] leading-[1.6] text-g-700;
+  }
+  .body-sm {
+    @apply text-[14px] leading-[1.6] text-g-700;
+  }
+
+  /* Buttons — siehe ui/Button.tsx; hier nur Fokus-Ring */
+  .focus-ring {
+    @apply outline-none ring-accent/60 ring-offset-2 ring-offset-white focus-visible:ring-2;
+  }
+
+  .hairline {
+    @apply border-g-100;
+  }
+}
+
+/* ============================================================
+   Accessibility — reduzierte Bewegung respektieren (Handoff)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Marquee pause-on-hover helper */
+.marquee-track {
+  --marquee-gap: 3rem;
+}
+.marquee-pause:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbar inside horizontal GSAP track but keep accessibility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
