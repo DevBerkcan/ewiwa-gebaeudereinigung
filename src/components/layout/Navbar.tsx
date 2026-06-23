@@ -41,7 +41,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop-Navigation */}
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-7 lg:flex">
           {nav.map((item) => (
             <a
               key={item.href}
@@ -53,7 +53,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Button href="#kontakt" size="md">
             Angebot anfordern
           </Button>
@@ -65,7 +65,7 @@ export function Navbar() {
           aria-label="Menü öffnen"
           aria-expanded={open}
           onClick={() => setOpen(true)}
-          className="focus-ring grid h-10 w-10 place-items-center rounded-md text-ink md:hidden"
+          className="focus-ring grid h-10 w-10 place-items-center rounded-md text-ink lg:hidden"
         >
           <Menu size={22} strokeWidth={1.75} />
         </button>
@@ -75,7 +75,7 @@ export function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[60] bg-deep-2 text-white md:hidden"
+            className="fixed inset-0 z-[60] bg-deep-2 text-white lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

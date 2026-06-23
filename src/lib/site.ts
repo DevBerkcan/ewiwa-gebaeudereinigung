@@ -25,6 +25,7 @@ export const site = {
 
 export const nav = [
   { label: "Leistungen", href: "#leistungen" },
+  { label: "Über uns", href: "#ueber-uns" },
   { label: "Ablauf", href: "#ablauf" },
   { label: "Referenzen", href: "#referenzen" },
   { label: "FAQ", href: "#faq" },
@@ -220,7 +221,7 @@ export const footerLinks = {
     "Fensterreinigung",
     "Grundreinigung",
   ],
-  unternehmen: ["Ablauf", "Referenzen", "FAQ", "Kontakt"],
+  unternehmen: ["Über uns", "Ablauf", "Referenzen", "FAQ", "Kontakt"],
 } as const;
 
 export const seals = ["INNUNG", "DIN 77400", "VERSICHERT"] as const;

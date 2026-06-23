@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
@@ -55,19 +56,20 @@ export function BeforeAfter() {
             ref={ref}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
-            className="relative h-[300px] w-full select-none overflow-hidden rounded-lg border border-g-200 min-[880px]:h-[360px]"
+            className="relative h-[300px] w-full select-none overflow-hidden rounded-lg border border-g-200 bg-g-100 shadow-card min-[880px]:h-[360px]"
             style={{ touchAction: "none", cursor: "ew-resize" }}
           >
             {/* Vorher (unten liegend) */}
-            <div className="absolute inset-0 bg-[linear-gradient(135deg,#46504c,#6b7672)]">
-              <div
-                className="absolute inset-0 opacity-[.18]"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(circle at 30% 40%, rgba(0,0,0,.5) 0 2px, transparent 3px), radial-gradient(circle at 70% 70%, rgba(0,0,0,.4) 0 2px, transparent 3px)",
-                  backgroundSize: "60px 60px",
-                }}
+            <div className="absolute inset-0">
+              <Image
+                src="/images/reinigung-vorher.webp"
+                alt="Ungereinigter Empfangsbereich mit verschmutztem Boden und Glasflächen"
+                fill
+                sizes="(min-width: 880px) 55vw, 100vw"
+                className="pointer-events-none object-cover"
+                draggable={false}
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/[.04]" />
               <span className="absolute bottom-4 left-4 rounded-full bg-black/35 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[.16em] text-white/90 backdrop-blur-sm">
                 Vorher
               </span>
@@ -75,11 +77,19 @@ export function BeforeAfter() {
 
             {/* Nachher (geclippt) */}
             <div
-              className="absolute inset-0 bg-[linear-gradient(135deg,#0F4A46,#14B8A6)]"
+              className="absolute inset-0"
               style={{ clipPath: `inset(0 0 0 ${pos}%)` }}
             >
-              <div className="absolute inset-0 [background:radial-gradient(120%_90%_at_75%_10%,rgba(255,255,255,.22),transparent_60%)]" />
-              <span className="absolute bottom-4 right-4 rounded-full bg-white/15 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[.16em] text-white backdrop-blur-sm">
+              <Image
+                src="/images/reinigung-nachher.webp"
+                alt="Professionell gereinigter Empfangsbereich mit sauberem Boden und streifenfreien Glasflächen"
+                fill
+                sizes="(min-width: 880px) 55vw, 100vw"
+                className="pointer-events-none object-cover"
+                draggable={false}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-deep/20 via-transparent to-transparent" />
+              <span className="absolute bottom-4 right-4 rounded-full bg-deep/70 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[.16em] text-white backdrop-blur-sm">
                 Nachher
               </span>
             </div>

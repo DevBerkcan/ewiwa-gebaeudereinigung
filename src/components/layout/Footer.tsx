@@ -31,7 +31,7 @@ export function Footer() {
           <FooterCol
             title="Unternehmen"
             items={footerLinks.unternehmen}
-            hrefs={["#ablauf", "#referenzen", "#faq", "#kontakt"]}
+            hrefs={["#ueber-uns", "#ablauf", "#referenzen", "#faq", "#kontakt"]}
           />
 
           {/* Kontakt */}

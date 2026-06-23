@@ -7,6 +7,7 @@ import { LogoMarquee } from "@/components/sections/LogoMarquee";
 import { Services } from "@/components/sections/Services";
 import { BeforeAfter } from "@/components/sections/BeforeAfter";
 import { WhyEwiwa } from "@/components/sections/WhyEwiwa";
+import { About } from "@/components/sections/About";
 import { Process } from "@/components/sections/Process";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Contact } from "@/components/sections/Contact";
@@ -61,6 +62,7 @@ export default function Home() {
       <Services />
       <BeforeAfter />
       <WhyEwiwa />
+      <About />
       <Process />
       <Testimonials />
       <Contact />
